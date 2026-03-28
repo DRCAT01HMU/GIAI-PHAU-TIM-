@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU TIM</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU TIM
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+
+Phần I: Hình thái Đại cương và Liên quan của Tim
+Câu 1. Tim nằm trong trung thất nào và có vị trí tương đối như thế nào so với các cấu trúc lân cận?
+A. Trung thất trước, sau xương ức, trước hai phổi.
+B. Trung thất sau, trước cột sống, sau thực quản.
+C. Trung thất trên, dưới cung động mạch chủ.
+D. Trung thất giữa, giữa hai phổi, trên cơ hoành, sau xương ức.
+Đáp án: D
+Giải thích: "Tim nằm trong trung thất giữa, giữa hai phổi, trên cơ hoành, sau thân xương ức và các sụn sườn và xương sườn". Các lựa chọn khác mô tả sai vị trí của tim trong các khoang trung thất.
+
+Câu 2. Tỷ lệ của tim nằm ở bên phải của đường giữa cơ thể là khoảng bao nhiêu?
+A. Toàn bộ tim nằm bên trái.
+B. Khoảng 1/3.
+C. Khoảng 1/2.
+D. Khoảng 2/3.
+Đáp án: B
+Giải thích: Tim nằm chếch sang trái và "chỉ có khoảng 1/3 tim ở bên phải đường giữa".
+
+Câu 3. Cấu trúc nào sau đây tạo nên đỉnh tim?
+A. Đỉnh của tâm thất phải.
+B. Đỉnh của tâm nhĩ trái.
+C. Đỉnh của tâm thất trái.
+D. Toàn bộ tâm thất phải và trái.
+Đáp án: C
+Giải thích: Đỉnh tim "được tạo bởi đỉnh của tâm thất trái". Nó hướng ra trước, xuống dưới và sang trái.
+
+Câu 4. Vị trí đối chiếu của đỉnh tim lên thành ngực trước thường ở đâu?
+A. Khoang gian sườn IV trái, trên đường giữa đòn.
+B. Khoang gian sườn V phải, cạnh bờ ức.
+C. Khoang gian sườn V trái, trên đường giữa đòn hoặc hơi trong đường này.
+D. Khoang gian sườn II trái, cạnh bờ ức.
+Đáp án: C
+Giải thích: "ngang mức khoang gian sườn V trái, cách đường giữa xương ức 8−9 cm (trên đường giữa đòn hoặc hơi bên trong đường này)". Đây là vị trí quan trọng để nghe van hai lá và xác định mỏm tim trên lâm sàng.
+
+Câu 5. Cấu trúc nào là thành phần chủ yếu tạo nên đáy tim (mặt sau)?
+A. Tâm thất phải và tâm thất trái.
+B. Tâm nhĩ phải và tĩnh mạch chủ trên.
+C. Tâm nhĩ trái và một phần tâm nhĩ phải.
+D. Động mạch chủ lên và thân động mạch phổi.
+Đáp án: C
+Giải thích: Đáy tim "bao gồm chủ yếu là tâm nhĩ trái và chỉ một phần sau của tâm nhĩ phải, cùng các phần gần của các tĩnh mạch lớn của tim".
+
+Câu 6. Một bệnh nhân bị hẹp van hai lá nặng, dẫn đến tâm nhĩ trái giãn to. Tình trạng này có thể gây chèn ép vào cấu trúc nào nằm ngay sau tim, gây triệu chứng nuốt khó?
+A. Khí quản.
+B. Thực quản.
+C. Động mạch chủ ngực.
+D. Cột sống ngực.
+Đáp án: B
+Giải thích: Đây là một liên hệ lâm sàng quan trọng. Đáy tim (chủ yếu là tâm nhĩ trái) ngăn cách với các đốt sống ngực bởi thực quản và động mạch chủ ngực. "tâm nhĩ trái to có thể đè vào thực quản gây khó nuốt". Do đó, sự giãn lớn của tâm nhĩ trái do bệnh lý van tim có thể biểu hiện bằng triệu chứng ở hệ tiêu hóa.
+
+Câu 7. Rãnh nào chạy vòng quanh tim, ngăn cách các tâm nhĩ với các tâm thất?
+A. Rãnh gian thất trước.
+B. Rãnh gian thất sau.
+C. Rãnh vành.
+D. Rãnh tận cùng.
+Đáp án: C
+Giải thích: Rãnh vành hay rãnh nhĩ - thất "chạy vòng quanh tim ngăn cách các tâm nhĩ với các tâm thất". Rãnh này chứa các mạch máu vành chính.
+
+Câu 8. Các cấu trúc mạch máu chính nằm trong rãnh gian thất trước là gì?
+A. Động mạch gian thất sau và tĩnh mạch tim giữa.
+B. Động mạch vành phải và tĩnh mạch tim nhỏ.
+C. Động mạch gian thất trước và tĩnh mạch tim lớn.
+D. Động mạch mũ và xoang vành.
+Đáp án: C
+Giải thích: Rãnh gian thất trước "chứa động mạch gian thất trước và tĩnh mạch tim lớn".
+
+Câu 9. Các cấu trúc mạch máu chính nằm trong rãnh gian thất sau là gì?
+A. Động mạch gian thất trước và tĩnh mạch tim lớn.
+B. Động mạch gian thất sau và tĩnh mạch tim giữa.
+C. Động mạch vành phải và tĩnh mạch tim nhỏ.
+D. Nhánh bờ phải và tĩnh mạch tim trước.
+Đáp án: B
+Giải thích: Rãnh gian thất sau "nằm trên mặt hoành, chứa động mạch gian thất sau và tĩnh mạch tim giữa".
+
+Câu 10. Mặt trước (mặt ức - sườn) của tim được tạo nên chủ yếu bởi buồng tim nào?
+A. Tâm thất trái.
+B. Tâm thất phải.
+C. Tâm nhĩ trái.
+D. Tâm nhĩ phải.
+Đáp án: B
+Giải thích: Ở phần tâm thất của mặt trước, "tâm thất phải chiếm tới hai phần ba". Điều này giải thích tại sao các chấn thương ở thành ngực trước có nguy cơ cao gây tổn thương cho tâm thất phải.
+
+Câu 11. Mặt nào của tim nằm trực tiếp trên cơ hoành và liên quan với các tạng trong ổ bụng?
+A. Mặt ức - sườn (mặt trước).
+B. Mặt hoành (mặt dưới).
+C. Mặt phổi trái.
+D. Đáy tim (mặt sau).
+Đáp án: B
+Giải thích: Mặt hoành hay mặt dưới "nằm trên cơ hoành, qua cơ hoành liên quan với các tạng bụng (gan trái và đáy vị)".
+
+Câu 12. Bờ trái của tim, được tạo nên bởi tâm thất trái và tiểu nhĩ trái, còn có tên gọi khác là gì?
+A. Bờ sắc.
+B. Bờ tù.
+C. Bờ trên.
+D. Bờ hoành.
+Đáp án: B
+Giải thích: Bờ trái "còn được gọi là bờ tù, nằm giữa các mặt ức - sườn và phổi trái, do tâm thất trái và tiểu nhĩ trái tạo nên".
+
+Câu 13. Điểm nút của tim được định nghĩa là nơi giao nhau của các rãnh nào?
+A. Rãnh gian thất trước và rãnh vành.
+B. Rãnh gian thất sau và rãnh vành.
+C. Rãnh gian nhĩ và rãnh vành.
+D. Rãnh gian thất trước và rãnh gian thất sau.
+Đáp án: B
+Giải thích: Điểm nút được định nghĩa là "chỗ giao nhau giữa rãnh gian thất sau với phần sau rãnh vành". Đây là một mốc giải phẫu quan trọng trong phẫu thuật tim và xác định sự ưu thế của động mạch vành.
+
+Câu 14. Mặt phổi phải của tim được tạo nên chủ yếu bởi cấu trúc nào?
+A. Tâm thất phải.
+B. Tâm nhĩ trái.
+C. Tâm nhĩ phải.
+D. Tiểu nhĩ phải.
+Đáp án: C
+Giải thích: Mặt phổi phải "đối diện với phổi phải, rộng và lồi, do tâm nhĩ phải tạo nên".
+
+Câu 15. Trọng lượng trung bình của tim ở nữ giới trưởng thành là bao nhiêu?
+A. 200 g.
+B. 250 g.
+C. 300 g.
+D. 350 g.
+Đáp án: B
+Giải thích: "nặng trung bình khoảng 300 g ở nam, 250 g ở nữ".
+
+Phần II: Hình thái trong các Buồng Tim và Vách Tim
+Câu 16. Trong tâm nhĩ phải, cấu trúc nào là gờ cơ ngăn cách phần thành nhẵn (xoang tĩnh mạch chủ) ở phía sau và phần gồ ghề (tâm nhĩ đích thực) có các cơ lược ở phía trước?
+A. Mào trên thất.
+B. Bè vách-bờ.
+C. Mào tận cùng.
+D. Viền hố bầu dục.
+Đáp án: C
+Giải thích: Mào tận cùng "chia buồng tâm nhĩ phải thành 2 phần sau và trước". Phần sau thành nhẵn là xoang của các tĩnh mạch chủ, và phần trước gồ ghề chứa các cơ lược.
+
+Câu 17. Van của tĩnh mạch chủ dưới, một nếp màng ở trước lỗ đổ vào tâm nhĩ phải, còn có tên gọi khác là gì?
+A. Van Thebesius.
+B. Van Eustach.
+C. Van Vieussens.
+D. Van Marshall.
+Đáp án: B
+Giải thích: Lỗ tĩnh mạch chủ dưới "được chắn bởi một nếp ở trước gọi là van tĩnh mạch chủ dưới, hay van Eustach".
+
+Câu 18. Hố bầu dục trên vách gian nhĩ ở người trưởng thành là di tích của cấu trúc nào trong thời kỳ phôi thai?
+A. Ống động mạch.
+B. Lỗ bầu dục.
+C. Ống tĩnh mạch.
+D. Xoang tĩnh mạch.
+Đáp án: B
+Giải thích: Hố bầu dục "là di tích lỗ bầu dục ở thời kỳ phôi thai, là một đường thông quan trọng của tuần hoàn thai nhi".
+
+Câu 19. Chức năng chính của lỗ bầu dục trong tuần hoàn thai nhi là gì?
+A. Dẫn máu từ động mạch phổi sang động mạch chủ.
+B. Dẫn máu giàu oxy từ tâm nhĩ phải trực tiếp sang tâm nhĩ trái để bỏ qua tuần hoàn phổi.
+C. Dẫn máu từ tĩnh mạch rốn về gan.
+D. Dẫn máu từ tâm thất phải sang tâm thất trái.
+Đáp án: B
+Giải thích: Lỗ bầu dục "cho máu giàu oxy từ tĩnh mạch chủ dưới vào tâm nhĩ phải rồi trực tiếp vào tâm nhĩ trái và do đó máu này không cần qua phổi, là cơ quan không hoạt động trước khi trẻ sinh ra".
+
+Câu 20. Các cơ lược được tìm thấy ở đâu trong tâm nhĩ phải?
+A. Chỉ ở phần xoang tĩnh mạch chủ.
+B. Ở phần tiền đình của van ba lá và tiểu nhĩ phải.
+C. Trên toàn bộ bề mặt trong của tâm nhĩ phải.
+D. Ở vách gian nhĩ.
+Đáp án: B
+Giải thích: Các cơ lược là những gờ cơ đặc trưng của phần tâm nhĩ nguyên thủy. Trong tâm nhĩ phải, chúng nằm ở "phần trước, gồm tiền đình của van nhĩ - thất phải và tiểu nhĩ phải".
+
+Câu 21. Nón động mạch hay phễu là phần đường ra nhẵn của buồng tim nào?
+A. Tâm nhĩ phải.
+B. Tâm thất phải.
+C. Tâm nhĩ trái.
+D. Tâm thất trái.
+Đáp án: B
+Giải thích: Đường ra của tâm thất phải "lại nhẵn. Đường ra thu hẹp dần đến thân động mạch phổi nên được gọi là nón động mạch hay phễu".
+
+Câu 22. Dải băng điều hoà hay bè vách-bờ là một bè cơ chuyên biệt nối giữa các cấu trúc nào trong tâm thất phải?
+A. Vách gian thất và cơ nhú sau.
+B. Thành trước và thành sau của tâm thất phải.
+C. Phần dưới vách gian thất và nền của cơ nhú trước.
+D. Cơ nhú vách và cơ nhú trước.
+Đáp án: C
+Giải thích: Dải băng điều hoà "là một bè cơ nối giữa phần dưới của vách gian thất và nền của cơ nhú trước".
+
+Câu 23. Ngoài vai trò cấu trúc, chức năng sinh lý quan trọng của dải băng điều hoà là gì?
+A. Giúp tăng cường sức co bóp cho thành tâm thất phải.
+B. Ngăn không cho van ba lá bị sa vào tâm nhĩ.
+C. Chứa trụ phải của bó nhĩ-thất, giúp dẫn truyền xung động nhanh đến cơ nhú trước.
+D. Là nơi bám chính của các thừng gân.
+Đáp án: C
+Giải thích: Đây là một chức năng chuyên biệt và quan trọng. Dải băng điều hoà "chứa trụ phải của bó nhĩ thất tới thành trước của tâm thất phải". Điều này đảm bảo cơ nhú trước co sớm, làm căng các thừng gân trước khi tâm thất co bóp tối đa, giúp van ba lá đóng kín hiệu quả.
+
+Câu 24. Thành tâm thất trái dày hơn thành tâm thất phải khoảng bao nhiêu lần?
+A. 2 lần.
+B. 3 lần.
+C. 4 lần.
+D. 5 lần.
+Đáp án: B
+Giải thích: Thành tâm thất trái có độ dày trung bình 8-12 mm, trong khi thành tâm thất phải dày 3-5 mm. Do đó, thành tâm thất trái "dày hơn tâm thất phải gấp khoảng 3 lần".
+
+Câu 25. Van ba lá có các lá van nào?
+A. Lá trước, lá sau, lá giữa.
+B. Lá phải, lá trái, lá trước.
+C. Lá trước, lá vách, lá sau.
+D. Lá trên, lá dưới, lá vách.
+Đáp án: C
+Giải thích: Tên của ba lá van của van ba lá lần lượt là "lá trước, lá vách và lá sau".
+
+Câu 26. Hoại tử cơ nhú sau một cơn nhồi máu cơ tim có thể dẫn đến biến chứng nào?
+A. Hẹp van nhĩ-thất.
+B. Sa (hở) van nhĩ-thất liên quan.
+C. Rung nhĩ.
+D. Block nhĩ-thất.
+Đáp án: B
+Giải thích: Các cơ nhú và thừng gân có vai trò giữ các lá van không bị lật ngược (sa) vào tâm nhĩ trong thì tâm thu."Hoại tử cơ nhú sau khi nhồi máu cơ tim có thể dẫn đến kết quả là sa các van liên quan".
+
+Câu 27. Các thừng gân là các cấu trúc dạng dây chằng nối giữa hai cấu trúc nào?
+A. Các bè cơ và vách gian thất.
+B. Đỉnh của các cơ nhú và bờ tự do của các lá van nhĩ-thất.
+C. Các lá van nhĩ-thất và vòng xơ của van.
+D. Các cơ lược và mào tận cùng.
+Đáp án: B
+Giải thích: Mỗi cơ nhú có một đầu làm chỗ bám cho "thừng gân, cấu trúc nối cơ nhú với bờ tự do của các lá van nhĩ-thất".
+
+Câu 28. Van động mạch phổi được cấu tạo bởi bao nhiêu lá van bán nguyệt?
+A. 1.
+B. 2.
+C. 3.
+D. 4.
+Đáp án: C
+Giải thích: Van động mạch phổi, cũng như van động mạch chủ, "bao gồm 3 lá van bán nguyệt".
+
+Câu 29. Tên gọi của các lá van bán nguyệt của van động mạch phổi là gì?
+A. Lá trước, lá sau, lá vách.
+B. Lá trước, lá phải, lá trái.
+C. Lá trên, lá dưới, lá sau.
+D. Lá vành phải, lá vành trái, lá không vành.
+Đáp án: B
+Giải thích: Các lá van của van động mạch phổi có tên gọi lần lượt là "lá van trái, lá van phải, và lá van trước".
+
+Câu 30. Tâm nhĩ trái nhận máu giàu oxy từ cấu trúc nào?
+A. Các tĩnh mạch chủ.
+B. Xoang vành.
+C. Bốn tĩnh mạch phổi.
+D. Động mạch phổi.
+Đáp án: C
+Giải thích: Phần sau của tâm nhĩ trái "ở tim người trưởng thành nhận 4 tĩnh mạch phổi đổ vào". Các tĩnh mạch này mang máu đã được oxy hóa từ phổi trở về tim.
+
+Câu 31. Trong tim trái, các cơ lược chỉ được tìm thấy ở đâu?
+A. Toàn bộ bề mặt trong của tâm nhĩ trái.
+B. Tiền đình của van hai lá.
+C. Tiểu nhĩ trái.
+D. Vách gian nhĩ phía bên trái.
+Đáp án: C
+Giải thích: Không giống như tâm nhĩ phải, ở tâm nhĩ trái, "Các cơ lược hoàn toàn nằm trong tiểu nhĩ trái".
+
+Câu 32. Tiền đình động mạch chủ là phần đường ra của buồng tim nào?
+A. Tâm thất phải.
+B. Tâm nhĩ phải.
+C. Tâm thất trái.
+D. Tâm nhĩ trái.
+Đáp án: C
+Giải thích: Đường ra của tâm thất trái, dẫn máu vào động mạch chủ, "hay tiền đình động mạch chủ.. có các thành nhẵn".
+
+Câu 33. Van hai lá có hai lá van chính là gì?
+A. Lá trước và lá sau.
+B. Lá vách và lá sau.
+C. Lá phải và lá trái.
+D. Lá trên và lá dưới.
+Đáp án: A
+Giải thích: Van hai lá được gọi như vậy vì nó "có hai lá van, là trước và là sau".
+
+Câu 34. Vách gian thất được cấu tạo bởi hai phần chính là gì?
+A. Phần trước và phần sau.
+B. Phần trên và phần dưới.
+C. Phần cơ và phần màng.
+D. Phần nhĩ và phần thất.
+Đáp án: C
+Giải thích: Vách gian thất "có hai phần: phần cơ dày và phần màng mỏng". Phần màng nằm ở phía trên, gần các van tim.
+
+Câu 35. Hai cơ nhú lớn và luôn có mặt trong tâm thất trái là gì?
+A. Cơ nhú trước và cơ nhú vách.
+B. Cơ nhú trước và cơ nhú sau.
+C. Cơ nhú sau và cơ nhú vách.
+D. Cơ nhú phải và cơ nhú trái.
+Đáp án: B
+Giải thích: Trong tâm thất trái, "Hai cơ nhú, cơ nhú trước và cơ nhủ sau thì luôn có mặt... và lớn hơn ở tâm thất phải".
+
+Câu 36. Một bệnh nhân 25 tuổi bị đột quỵ do thiếu máu não cục bộ. Bệnh nhân không có yếu tố nguy cơ tim mạch truyền thống. Siêu âm tim qua thực quản phát hiện một dòng chảy nhỏ từ tâm nhĩ phải sang tâm nhĩ trái khi bệnh nhân thực hiện nghiệm pháp Valsalva. Bất thường giải phẫu nào có khả năng nhất gây ra tình trạng này?
+A. Thông liên thất phần màng.
+B. Còn ống động mạch.
+C. Tồn tại lỗ bầu dục (PFO).
+D. Hẹp eo động mạch chủ.
+Đáp án: C
+Giải thích: Tình huống này mô tả một ca đột quỵ nghịch thường. Một cục máu đông từ hệ tĩnh mạch đã đi qua một lỗ thông giữa hai tâm nhĩ để vào tuần hoàn hệ thống và lên não. Khe hở này chính là PFO.
+
+Câu 37. Van nào của tim có cấu tạo khác biệt, không có hệ thống cơ nhú và thừng gân?
+A. Van hai lá.
+B. Van ba lá.
+C. Van động mạch chủ.
+D. Cả van hai lá và van ba lá.
+Đáp án: C
+Giải thích: Các van nhĩ-thất (hai lá và ba lá) cần cơ nhú và thừng gân. Các van bán nguyệt (động mạch chủ và động mạch phổi) đóng thụ động và không có cơ nhú hay thừng gân.
+
+Câu 38. Mào trên thất là một gờ cơ quan trọng nằm trong buồng tim nào?
+A. Tâm nhĩ phải.
+B. Tâm thất phải.
+C. Tâm nhĩ trái.
+D. Tâm thất trái.
+Đáp án: B
+Giải thích: Mào trên thất là một gờ cơ trong tâm thất phải, "chia tâm thất phải thành các phần gọi là đường vào và đường ra".
+
+Câu 39. Lỗ xoang vành đổ máu tĩnh mạch từ cơ tim vào buồng tim nào?
+A. Tâm thất phải.
+B. Tâm nhĩ trái.
+C. Tâm thất trái.
+D. Tâm nhĩ phải.
+Đáp án: D
+Giải thích: Xoang vành là tĩnh mạch chính của tim, thu nhận hầu hết máu tĩnh mạch từ cơ tim và đổ vào phần sau của tâm nhĩ phải, gần vách gian nhĩ.
+
+Câu 40. Van của lỗ xoang vành, một nếp màng nhỏ, còn có tên gọi khác là gì?
+A. Van Eustach.
+B. Van Thebesius.
+C. Van Vieussens.
+D. Van Marshall.
+Đáp án: B
+Giải thích: Lỗ xoang vành "có van xoang vành, hay van Thebesius".
+
+Phần III: Van Tim, Bộ khung sợi và Cấu tạo Thành Tim
+Câu 41. Bộ khung sợi của tim là một cấu trúc mô liên kết dày, bao gồm chủ yếu các thành phần nào?
+A. Các bè cơ và cơ nhú.
+B. Các vòng sợi bao quanh các lỗ van tim.
+C. Lớp ngoại tâm mạc sợi.
+D. Vách gian thất phần cơ.
+Đáp án: B
+Giải thích: Bộ khung sợi của tim "bao gồm các vòng sợi kết nối với nhau, bao gồm vòng sợi động mạch phổi ở trước, vòng sợi động mạch chủ ở sau và sau cùng là các vòng sợi của hai lỗ nhĩ - thất".
+
+Câu 42. Ngoài chức năng cung cấp chỗ bám cho các cơ tim và lá van, chức năng sinh lý quan trọng nhất của bộ khung sợi tim là gì?
+A. Dự trữ năng lượng cho tim.
+B. Đóng vai trò như một phương tiện cách điện giữa cơ tâm nhĩ và cơ tâm thất.
+C. Chứa các tế bào tạo nhịp chính của tim.
+D. Giúp tim co giãn đàn hồi.
+Đáp án: B
+Giải thích: Bộ khung sợi "cũng là phương tiện cách điện giữa cơ tâm nhĩ và cơ tâm thất, đảm bảo cho bó nhĩ thất là kết nối duy nhất giữa hai khối cơ tim".
+
+Câu 43. Bó nhĩ-thất, con đường điện học duy nhất nối nhĩ và thất, đi xuyên qua phần nào của bộ khung sợi tim?
+A. Tam giác sợi trái.
+B. Vòng sợi van hai lá.
+C. Thể sợi trung tâm (tam giác sợi phải).
+D. Vòng sợi van động mạch phổi.
+Đáp án: C
+Giải thích: Thể sợi trung tâm, hay tam giác sợi phải, là vùng mô sợi dày nhất. Tài liệu chỉ rõ "thể sợi trung tâm, có bó nhĩ - thất đi qua".
+
+Câu 44. Lớp trong cùng của thành tim, lót bề mặt các buồng tim và các van tim, được gọi là gì?
+A. Thượng tâm mạc .
+B. Cơ tim.
+C. Nội tâm mạc .
+D. Ngoại tâm mạc thanh mạc.
+Đáp án: C
+Giải thích: Nội tâm mạc "là một màng mỏng lót ở mặt trong buồng tim và các mặt van tim rồi liên tiếp với lớp nội mạc của các mạch máu thông với tim".
+
+Câu 45. Ngoại tâm mạc bao gồm hai lớp chính là gì?
+A. Lớp cơ và lớp mỡ.
+B. Lớp trong và lớp ngoài.
+C. Lớp nhẵn và lớp xù xì.
+D. Lớp ngoại tâm mạc sợi ở ngoài và lớp ngoại tâm mạc thanh mạc ở trong.
+Đáp án: D
+Giải thích: Ngoại tâm mạc "gồm 2 lớp mô bao quanh tim...: lớp ngoài là ngoại tâm mạc sợi, lớp trong là ngoại tâm mạc thanh mạc".
+
+Câu 46. Lá tạng của ngoại tâm mạc thanh mạc, tức là lớp phủ trực tiếp lên bề mặt ngoài của tim, còn có tên gọi khác là gì?
+A. Nội tâm mạc.
+B. Thượng tâm mạc.
+C. Trung tâm mạc.
+D. Cơ tim.
+Đáp án: B
+Giải thích: Lá tạng của ngoại tâm mạc thanh mạc "phủ mặt ngoài tim (nên còn được gọi là thượng tâm mạc)".
+
+Câu 47. Khoang ngoại tâm mạc là một khoang ảo chứa một lớp dịch mỏng, nằm giữa hai cấu trúc nào?
+A. Ngoại tâm mạc sợi và lá thành của ngoại tâm mạc thanh mạc.
+B. Lá thành và lá tạng của ngoại tâm mạc thanh mạc.
+C. Lá tạng của ngoại tâm mạc thanh mạc và cơ tim.
+D. Cơ tim và nội tâm mạc.
+Đáp án: B
+Giải thích: Khoang ngoại tâm mạc là "khoang giữa hai lá của ngoại tâm mạc thanh mạc" (lá thành và lá tạng).
+
+Câu 48. Xoang ngang ngoại tâm mạc là một khoang cho phép phẫu thuật viên luồn ngón tay qua để tách riêng nhóm động mạch và nhóm tĩnh mạch lớn của tim. Nó nằm sau động mạch chủ lên, thân động mạch phổi và trước cấu trúc nào?
+A. Cơ hoành.
+B. Thực quản.
+C. Tĩnh mạch chủ trên và tâm nhĩ trái.
+D. Khí quản.
+Đáp án: C
+Giải thích: Xoang ngang ngoại tâm mạc "nằm sau động mạch chủ lên và thân động mạch phổi, trước tĩnh mạch chủ trên và tâm nhĩ trái".
+
+Câu 49. Xoang chếch ngoại tâm mạc là một ngách cụt hình chữ J ngược, nằm ở phía sau của cấu trúc nào?
+A. Tâm thất phải.
+B. Tâm thất trái.
+C. Tâm nhĩ phải.
+D. Tâm nhĩ trái.
+Đáp án: D
+Giải thích: Xoang chếch ngoại tâm mạc "nằm sau tâm nhĩ trái, giữa đường lật từ 4 tĩnh mạch phổi ra".
+
+Câu 50. Tràn dịch màng ngoài tim với tốc độ nhanh có thể gây ra chèn ép tim cấp. Tình trạng nguy hiểm này xảy ra chủ yếu do tính chất nào của ngoại tâm mạc sợi?
+A. Rất mỏng và dễ rách.
+B. Co giãn và đàn hồi tốt.
+C. Dai, tương đối cố định và không dễ dàng giãn ra.
+D. Có khả năng hấp thụ dịch nhanh chóng.
+Đáp án: C
+Giải thích: "Do ngoại tâm mạc sợi là một cấu trúc tương đối cố định và không dễ dàng giãn ra, sự đầy nhanh của dịch ở túi ngoại tâm mạc gây chèn ép tim cấp".
+
+Câu 51. Thần kinh nào chịu trách nhiệm chính cho việc chi phối cảm giác (ví dụ: cảm giác đau trong viêm màng ngoài tim) cho ngoại tâm mạc?
+A. Thần kinh lang thang (Thần kinh X).
+B. Các thân giao cảm.
+C. Thần kinh hoành.
+D. Các dây thần kinh gian sườn.
+Đáp án: C
+Giải thích: Ngoại tâm mạc được chi phối bởi nhiều nguồn thần kinh, nhưng "thần kinh hoành chi phối cảm giác cho ngoại tâm mạc".
+
+Câu 52. Động mạch chính cấp máu cho ngoại tâm mạc và đi kèm với thần kinh hoành là nhánh của động mạch ngực trong, có tên là gì?
+A. Động mạch ngoại tâm mạc - hoành.
+B. Động mạch cơ - hoành.
+C. Động mạch hoành trên.
+D. Động mạch chủ ngực.
+Đáp án: A
+Giải thích: Ngoại tâm mạc được cấp máu bởi nhiều nguồn, "đặc biệt là động mạch ngoại tâm mạc - hoành, nhánh của động mạch ngực trong và đi theo thần kinh hoành".
+
+Câu 53. Dấu hiệu Kussmaul, được mô tả là tĩnh mạch cổ nổi rõ trong thì hít vào, là một dấu hiệu lâm sàng đặc trưng của bệnh lý nào sau đây?
+A. Tràn dịch màng ngoài tim cấp.
+B. Viêm màng ngoài tim co thắt.
+C. Nhồi máu cơ tim.
+D. Viêm nội tâm mạc nhiễm khuẩn.
+Đáp án: B
+Giải thích: "Ở những bệnh nhân viêm màng ngoài tim co thắt, tĩnh mạch cổ nổi rõ trong thì hít vào (dấu hiệu Kussmaul)".
+
+Câu 54. Bảng sau đây đối chiếu vị trí giải phẫu, vị trí nghe và lý do của các ổ nghe van tim. Thông tin nào trong bảng là SAI?
+A. Van Hai lá - Khoang gian sườn V trái, đường giữa đòn
+B. Van Ba lá - Khoang gian sườn V trái, cạnh bờ ức
+C. Van ĐM chủ - Khoang gian sườn II trái, cạnh bờ ức
+D. Van ĐM phổi - Khoang gian sườn II trái, cạnh bờ ức
+Đáp án: C
+Giải thích: van động mạch chủ nghe rõ ở "khoang gian sườn II phải cạnh bờ xương ức". 
+
+Câu 55. Cục của lá van bán nguyệt là một phần dày lên nằm ở đâu trên lá van?
+A. Tại bờ bám của lá van.
+B. Ở trung tâm của bờ tự do lá van.
+C. Ở hai bên của bờ tự do (vành trăng).
+D. Tại mép nối giữa hai lá van.
+Đáp án: B
+Giải thích: Các bờ tự do của lá van bán nguyệt "có một phần dày ở giữa là cục của lá van bán nguyệt".
+
+Phần IV: Hệ thống Mạch máu của Tim
+Câu 56. Động mạch vành phải (RCA) có nguyên uỷ từ đâu?
+A. Xoang động mạch chủ trái (xoang vành trái).
+B. Xoang động mạch chủ phải (xoang vành phải).
+C. Xoang động mạch chủ sau (xoang không vành).
+D. Thân động mạch vành trái.
+Đáp án: B
+Giải thích: Động mạch vành phải "có nguyên uỷ từ xoang động mạch chủ phải (hay xoang động mạch vành phải) của động mạch chủ lên".
+
+Câu 57. Trong khoảng 65% các trường hợp, nhánh động mạch nào cấp máu cho nút xoang-nhĩ (SA node)?
+A. Nhánh từ động mạch vành phải.
+B. Nhánh từ động mạch mũ (LCx).
+C. Nhánh từ động mạch gian thất trước (LAD).
+D. Nhánh từ động mạch bờ phải.
+Đáp án: A
+Giải thích: Động mạch vành phải tách ra các nhánh tâm nhĩ, "trong đó thường có nhánh nút xoang - nhĩ". Khoảng 35% số người, nhánh này đến từ động mạch mũ.
+
+Câu 58. Ở những người có hệ thống mạch vành ưu thế phải (chiếm đa số), động mạch gian thất sau (PDA) là nhánh của động mạch nào?
+A. Động mạch vành trái.
+B. Động mạch gian thất trước.
+C. Động mạch mũ.
+D. Động mạch vành phải.
+Đáp án: D
+Giải thích: Động mạch gian thất sau (PDA) "thường là nhánh tận của động mạch vành phải".
+
+Câu 59. Động mạch vành trái (LCA) sau khi đi một đoạn ngắn thường chia thành hai nhánh tận chính là gì?
+A. Nhánh gian thất trước và nhánh bờ trái.
+B. Nhánh gian thất trước và nhánh mũ.
+C. Nhánh mũ và nhánh chéo.
+D. Nhánh gian thất sau và nhánh mũ.
+Đáp án: B
+Giải thích: Động mạch vành trái "chia thành hai nhánh tận là nhánh gian thất trước và nhánh mũ".
+
+Câu 60. Động mạch gian thất trước (LAD), còn được gọi là "động mạch của quả phụ", chạy trong rãnh nào của tim?
+A. Rãnh vành.
+B. Rãnh gian thất sau.
+C. Rãnh gian thất trước.
+D. Rãnh tận cùng.
+Đáp án: C
+Giải thích: Động mạch gian thất trước "đi xuống dưới và sang trái về phía đỉnh tim ở rãnh gian thất trước".
+
+Câu 61. Động mạch gian thất trước (LAD) cấp máu cho phần lớn vùng nào của vách gian thất?
+A. Toàn bộ vách gian thất.
+B. Khoảng 1/3 sau của vách.
+C. Khoảng 2/3 trước của vách.
+D. Chỉ phần màng của vách.
+Đáp án: C
+Giải thích: Các nhánh vách của động mạch gian thất trước "chạy thẳng đứng vào vách gian thất, cấp máu cho khoảng hai phần ba trước".
+
+Câu 62. Nhánh bờ trái là một nhánh lớn chạy dọc bờ tù của tim, thường xuất phát từ động mạch nào?
+A. Động mạch gian thất trước (LAD).
+B. Động mạch vành phải (RCA).
+C. Động mạch mũ (LCx).
+D. Thân chung động mạch vành trái (LCA).
+Đáp án: C
+Giải thích: Động mạch mũ tách ra các nhánh cho tâm thất trái, "trong các nhánh tâm thất trái, một nhánh lớn gọi là nhánh bờ trái chạy xuống dọc bờ tù của tim".
+
+Câu 63. Xoang vành, cấu trúc tĩnh mạch lớn nhất của tim, đổ máu vào buồng tim nào?
+A. Tâm nhĩ trái.
+B. Tâm thất trái.
+C. Tâm nhĩ phải.
+D. Tâm thất phải.
+Đáp án: C
+Giải thích: Xoang vành "đổ vào tâm nhĩ phải và tiếp nhận các tĩnh mạch tim lớn, tim nhỏ, tim giữa, tĩnh mạch sau tâm thất trái và tĩnh mạch chếch tâm nhĩ trái".
+
+Câu 64. Tĩnh mạch tim lớn đi kèm với động mạch nào trong rãnh gian thất trước?
+A. Động mạch gian thất sau (PDA).
+B. Động mạch vành phải (RCA).
+C. Động mạch gian thất trước (LAD).
+D. Động mạch mũ (LCx).
+Đáp án: C
+Giải thích: Tĩnh mạch tim lớn "đi lên trong rãnh gian thất trước, nơi mà nó đi cùng với động mạch gian thất trước và thường được gọi tên là tĩnh mạch gian thất trước".
+
+Câu 65. Tĩnh mạch tim giữa đi lên trong rãnh gian thất sau và đi kèm với động mạch nào?
+A. Động mạch gian thất sau (PDA).
+B. Động mạch gian thất trước (LAD).
+C. Động mạch bờ phải.
+D. Động mạch mũ (LCx).
+Đáp án: A
+Giải thích: Tĩnh mạch tim giữa, hay tĩnh mạch gian thất sau, "đi lên trong rãnh gian thất sau" nơi nó đi cùng với động mạch gian thất sau (PDA).
+
+Câu 66. Các tĩnh mạch tim trước là những tĩnh mạch nhỏ ở mặt trước tâm thất phải, chúng đổ máu trực tiếp vào đâu?
+A. Xoang vành.
+B. Tĩnh mạch tim lớn.
+C. Thành trước của tâm nhĩ phải.
+D. Tĩnh mạch chủ trên.
+Đáp án: C
+Giải thích: Các tĩnh mạch tim trước "chạy lên băng qua rãnh vành và đổ vào thành trước của tâm nhĩ phải", không qua trung gian xoang vành.
+
+Câu 67. Các tĩnh mạch tim cực nhỏ là những tĩnh mạch rất nhỏ có đặc điểm gì?
+A. Hợp lại tạo thành tĩnh mạch tim nhỏ.
+B. Đổ vào xoang vành.
+C. Đổ trực tiếp vào các buồng tim.
+D. Chỉ có ở tâm nhĩ trái.
+Đáp án: C
+Giải thích: Những tĩnh mạch này "đổ trực tiếp vào các buồng tim, có nhiều ở tâm nhĩ phải và tâm thất phải".
+
+Câu 68. Một bệnh nhân có điện tâm đồ cho thấy dấu hiệu nhồi máu cơ tim thành dưới. Dựa trên giải phẫu cấp máu thông thường, động mạch nào có khả năng bị tắc nghẽn cao nhất?
+A. Động mạch gian thất trước (LAD).
+B. Động mạch mũ (LCx).
+C. Động mạch vành phải (RCA).
+D. Nhánh chéo.
+Đáp án: C
+Giải thích: Thành dưới (mặt hoành) của tim được cấp máu chủ yếu bởi động mạch gian thất sau (PDA). Ở đa số người (ưu thế phải), PDA là nhánh của động mạch vành phải (RCA).
+
+Câu 69. Trong phẫu thuật bắc cầu chủ-vành (CABG), động mạch nào ở thành ngực thường được sử dụng làm mạch ghép tại chỗ bằng cách bóc tách và nối đầu xa vào động mạch vành sau chỗ hẹp?
+A. Động mạch gian sườn.
+B. Động mạch ngực trong.
+C. Động mạch chủ ngực.
+D. Động mạch hoành trên.
+Đáp án: B
+Giải thích: Kỹ thuật phẫu thuật: "Nếu dùng động mạch ngực trong: Mở đường giữa xương ức vào ngực, cắt đầu xa động mạch ngực trong và nối vào động mạch vành ở dưới chỗ hẹp".
+
+Câu 70. Động mạch mũ chạy trong rãnh nào của tim?
+A. Rãnh gian thất trước.
+B. Rãnh gian thất sau.
+C. Rãnh vành.
+D. Rãnh tận cùng.
+Đáp án: C
+Giải thích: Động mạch mũ "chạy theo rãnh vành về bờ trái rồi vòng quanh bờ này xuống mặt hoành của tim".
+
+Câu 71. Mặc dù có các nối thông nhỏ, các động mạch vành vẫn được xem là "động mạch tận chức năng". Điều này có ý nghĩa lâm sàng là gì?
+A. Các nhánh nối đủ lớn để cung cấp máu thay thế ngay lập tức khi có tắc nghẽn.
+B. Các nhánh nối không tồn tại ở người bình thường.
+C. Các nhánh nối quá nhỏ, không đủ cung cấp tuần hoàn bên trong trường hợp tắc nghẽn đột ngột, dẫn đến hoại tử cơ tim.
+D. Các động mạch vành chỉ cấp máu cho một vùng duy nhất và không có nhánh bên.
+Đáp án: C
+Giải thích: Các tiếp nối này "không đủ cung cấp tuần hoàn bên trong trường hợp có nghẽn mạch đột ngột và động mạch vành vẫn được xem như động mạch tận (chức năng)".
+
+Câu 72. Nhánh nón cấp máu cho vùng nào của tim?
+A. Đỉnh tim.
+B. Nón động mạch (đường ra của tâm thất phải).
+C. Nút nhĩ-thất.
+D. Mặt sau tâm thất trái.
+Đáp án: B
+Giải thích: Nhánh nón là một nhánh tâm thất của động mạch vành phải, có chức năng cấp máu "cho nón động mạch".
+
+Câu 73. Xoang vành nhận máu từ tất cả các tĩnh mạch chính sau đây, NGOẠI TRỪ:
+A. Tĩnh mạch tim lớn.
+B. Tĩnh mạch tim giữa.
+C. Tĩnh mạch tim nhỏ.
+D. Các tĩnh mạch tim trước.
+Đáp án: D
+Giải thích: Tĩnh mạch tim lớn, giữa, và nhỏ đều đổ vào xoang vành. Tuy nhiên, "Các tĩnh mạch tim trước là tĩnh mạch nhỏ... đổ vào thành trước của tâm nhĩ phải" một cách trực tiếp.
+
+Câu 74. Tĩnh mạch chếch của tâm nhĩ trái đổ vào phần nào của hệ thống tĩnh mạch tim?
+A. Gần chỗ tận cùng của xoang vành.
+B. Chỗ bắt đầu của xoang vành.
+C. Trực tiếp vào tâm nhĩ phải.
+D. Vào tĩnh mạch tim lớn.
+Đáp án: B
+Giải thích: Tĩnh mạch chếch của tâm nhĩ trái "từ mặt sau tâm nhĩ trái đi chếch xuống đổ vào chỗ bắt đầu của xoang vành".
+
+Câu 75. Trong khoảng 10% dân số có hệ mạch vành ưu thế trái, động mạch gian thất sau (PDA) là nhánh của động mạch nào?
+A. Động mạch vành phải.
+B. Động mạch gian thất trước.
+C. Nhánh mũ của động mạch vành trái.
+D. Thân chung động mạch vành trái.
+Đáp án: C
+Giải thích: "Ở khoảng 10% số người, nó [động mạch gian thất sau] là nhánh từ nhánh mũ động mạch vành trái".
+
+Phần V: Hệ thống Dẫn truyền và Thần kinh Tim
+Câu 76. Nút nào trong hệ thống dẫn truyền được xem là nút tạo nhịp chính của tim vì có tần số phát nhịp nhanh nhất?
+A. Nút nhĩ-thất (AV).
+B. Nút xoang-nhĩ (SA).
+C. Bó nhĩ-thất.
+D. Mạng lưới Purkinje.
+Đáp án: B
+Giải thích: "Vì là nút phát ra nhịp nhanh nhất trong hệ thống dẫn truyền nên nút này [nút xoang-nhĩ] được xem như nút tạo nhịp".
+
+Câu 77. Vị trí giải phẫu chính xác của nút xoang-nhĩ (SA) là ở đâu?
+A. Trong vách gian nhĩ, gần lỗ xoang vành.
+B. Ở thành tâm nhĩ phải, gần bờ phải lỗ tĩnh mạch chủ trên, tại phần trên rãnh tận cùng.
+C. Ở đỉnh của tâm thất phải.
+D. Trong thể sợi trung tâm.
+Đáp án: B
+Giải thích: Nút xoang-nhĩ "nằm ở thành tâm nhĩ phải, ngay dưới lá tạng... từ bờ phải lỗ tĩnh mạch chủ trên đi xuống vào phần trên rãnh tận cùng".
+
+Câu 78. Nút nhĩ-thất (AV) nằm ở vị trí nào trong tim?
+A. Thành trên tâm nhĩ phải.
+B. Phần sau dưới của vách gian nhĩ, giữa lỗ xoang vành và lá vách của van ba lá.
+C. Phần màng của vách gian thất.
+D. Thành trước của tâm thất trái.
+Đáp án: B
+Giải thích: Nút nhĩ-thất "nằm trong phần sau dưới vách gian nhĩ, giữa lỗ xoang vành và lá vách của van ba lá". Vị trí này nằm trong một vùng gọi là tam giác Koch.
+
+Câu 79. Trong điều kiện sinh lý bình thường, cấu trúc nào là đường dẫn truyền điện học duy nhất giữa tâm nhĩ và tâm thất?
+A. Các cơ lược.
+B. Bó nhĩ-thất (Bó His).
+C. Các cầu cơ nối trực tiếp nhĩ và thất.
+D. Dải băng điều hoà.
+Đáp án: B
+Giải thích: Bộ khung sợi của tim hoạt động như một tấm cách điện. Do đó, bó nhĩ-thất, vốn xuyên qua bộ khung sợi, "là kết nối duy nhất giữa hai khối cơ tim".
+
+Câu 80. Trụ phải của bó nhĩ-thất, sau khi chạy trên mặt phải vách gian thất, đi vào cấu trúc nào để đến được đáy của cơ nhú trước thất phải?
+A. Mào trên thất.
+B. Bè cơ.
+C. Dải băng điều hoà.
+D. Thừng gân.
+Đáp án: C
+Giải thích: Trụ phải "đi vào dải băng điều hoà tới đáy của cơ nhú trước". Đây là một đường tắt quan trọng của hệ dẫn truyền.
+
+Câu 81. Sự co cơ của tâm thất bắt đầu từ vùng nào và lan truyền theo hướng nào?
+A. Từ đáy tim lan xuống đỉnh tim.
+B. Từ đỉnh tim lan lên các lỗ ra của tâm thất.
+C. Từ vách gian thất lan ra các thành tự do.
+D. Từ ngoài vào trong (từ thượng tâm mạc vào nội tâm mạc).
+Đáp án: B
+Giải thích: Hệ thống dẫn truyền lan tỏa nhanh chóng đến vùng đỉnh tim trước. Do đó, "Sự co cơ tâm thất bắt đầu từ đỉnh tim lan tới lỗ ra của các tâm thất".
+
+Câu 82. Kích thích hệ thần kinh giao cảm đến tim gây ra tác động gì?
+A. Làm tim đập chậm và co động mạch vành.
+B. Làm tim đập nhanh và giãn động mạch vành.
+C. Làm tim đập chậm và giãn động mạch vành.
+D. Làm tim đập nhanh và co động mạch vành.
+Đáp án: B
+Giải thích: "Các sợi đến giao cảm làm tim đập nhanh và giãn động mạch vành".
+
+Câu 83. Kích thích hệ thần kinh đối giao cảm (qua thần kinh lang thang) đến tim gây ra tác động gì?
+A. Làm tim đập nhanh và giãn động mạch vành.
+B. Không ảnh hưởng đến nhịp tim.
+C. Làm tim đập chậm và co động mạch vành.
+D. Chỉ làm co động mạch vành.
+Đáp án: C
+Giải thích: "các sợi đến đối giao cảm làm tim đập chậm và co động mạch vành".
+
+Câu 84. Đám rối tim, mạng lưới thần kinh tự chủ chi phối tim, được tạo thành từ các sợi của những dây thần kinh nào?
+A. Chỉ có thần kinh lang thang.
+B. Chỉ có các hạch giao cảm.
+C. Thần kinh lang thang và các hạch giao cảm cổ và ngực trên.
+D. Thần kinh hoành và các dây thần kinh gian sườn.
+Đáp án: C
+Giải thích: Đám rối tim được tạo thành từ cả hai thành phần của hệ tự chủ: "các sợi đối giao cảm từ thần kinh lang thang... và các sợi giao cảm đến từ các hạch giao cảm cổ và 4 - 5 hạch ngực trên".
+
+Câu 85. Một bệnh nhân bị nhồi máu cơ tim do tắc động mạch vành phải (RCA) đoạn gần. Trên ECG, bệnh nhân có biểu hiện nhịp xoang chậm. Tổn thương do thiếu máu cục bộ ở cấu trúc nào của hệ dẫn truyền có khả năng cao nhất gây ra tình trạng này?
+A. Nút nhĩ-thất (AV).
+B. Trụ trái của bó His.
+C. Nút xoang-nhĩ (SA).
+D. Mạng lưới Purkinje.
+Đáp án: C
+Giải thích: Nút xoang-nhĩ (SA) là nút tạo nhịp chính của tim. Trong đa số các trường hợp (khoảng 65%), nút này được cấp máu bởi một nhánh của động mạch vành phải.
+
+Phần VI: Ca Lâm sàng và Ứng dụng Giải phẫu
+Câu 86. Một bệnh nhân 65 tuổi nhập viện vì đau ngực dữ dội. Chụp mạch vành cho thấy tắc hoàn toàn động mạch gian thất trước (LAD). Vùng cơ tim nào có nguy cơ bị hoại tử rộng lớn nhất?
+A. Thành dưới và thành sau của tâm thất trái.
+B. Thành trước của tâm thất phải.
+C. Thành trước, đỉnh tim và 2/3 trước vách gian thất.
+D. Tâm nhĩ phải và nút xoang-nhĩ.
+Đáp án: C
+Giải thích: Động mạch gian thất trước (LAD) là động mạch chính cấp máu cho thành trước của cả hai tâm thất (chủ yếu là thất trái), đỉnh tim, và hai phần ba trước của vách gian thất.
+
+Câu 87. Một bệnh nhân nam 50 tuổi được chẩn đoán viêm màng ngoài tim co thắt. Khi khám lâm sàng, bác sĩ nhận thấy tĩnh mạch cảnh nổi rõ hơn trong thì hít vào (thay vì xẹp xuống như bình thường). Dấu hiệu này là gì và nó phản ánh sự cản trở đổ đầy của buồng tim nào?
+A. Dấu hiệu Homans, cản trở đổ đầy thất trái.
+B. Dấu hiệu Kussmaul, cản trở đổ đầy thất phải.
+C. Dấu hiệu Corrigan, cản trở tống máu thất trái.
+D. Dấu hiệu De Musset, cản trở đổ đầy nhĩ trái.
+Đáp án: B
+Giải thích: "Ở những bệnh nhân viêm màng ngoài tim co thắt, tĩnh mạch cổ nổi rõ trong thì hít vào (dấu hiệu Kussmaul)".
+
+Câu 88. Một bệnh nhân được đưa vào cấp cứu sau một tai nạn giao thông với vết thương đâm thấu ngực ở khoang liên sườn IV, ngay cạnh bờ trái xương ức. Buồng tim nào có khả năng bị tổn thương cao nhất do vị trí này?
+A. Tâm nhĩ trái.
+B. Tâm thất trái.
+C. Động mạch chủ lên.
+D. Tâm thất phải.
+Đáp án: D
+Giải thích: Mặt trước (mặt ức-sườn) của tim liên quan trực tiếp với xương ức và các sụn sườn. Ở mặt này, "tâm thất phải chiếm tới hai phần ba".
+
+Câu 89. Trên phim X-quang ngực thẳng, cung dưới bên trái của bóng tim, tạo nên mỏm tim, được hình thành bởi cấu trúc nào?
+A. Tâm nhĩ phải.
+B. Tâm thất phải.
+C. Tâm thất trái.
+D. Tiểu nhĩ trái.
+Đáp án: C
+Giải thích: Theo hình ảnh và mô tả về X-quang tim, bờ trái của bóng tim có ba cung. "cung dưới ứng với tâm thất trái". Cung này lồi và tạo nên đỉnh tim.
+
+Câu 90. Khi nghe tim, tiếng thổi tâm thu của hở van hai lá được nghe rõ nhất ở đâu?
+A. Khoang gian sườn II phải, cạnh bờ ức.
+B. Khoang gian sườn II trái, cạnh bờ ức.
+C. Khoang gian sườn V trái, cạnh bờ ức.
+D. Khoang gian sườn V trái, trên đường giữa đòn.
+Đáp án: D
+Giải thích: Vị trí này tương ứng với mỏm tim. Âm thanh của dòng máu phụt ngược qua van hai lá được truyền theo dòng máu về phía đỉnh của tâm thất trái.
+
+Câu 91. Trong thủ thuật can thiệp mạch vành, bác sĩ đưa một catheter vào động mạch vành trái để chụp cản quang. Lỗ vào của động mạch vành trái nằm ở cấu trúc nào của động mạch chủ?
+A. Xoang động mạch chủ phải.
+B. Xoang động mạch chủ sau (không vành).
+C. Xoang động mạch chủ trái.
+D. Ngay tại các lá van động mạch chủ.
+Đáp án: C
+Giải thích: "Các động mạch vành trái và phải có nguyên uỷ từ các xoang động mạch chủ trái và phải".
+
+Câu 92. Một bệnh nhân 70 tuổi bị ngất. ECG cho thấy block nhĩ-thất hoàn toàn (độ III). Tắc nghẽn động mạch cấp máu cho nút nhĩ-thất (AV) có thể là nguyên nhân. Ở đa số người (tuần hoàn ưu thế phải), động mạch này là nhánh của động mạch nào?
+A. Động mạch gian thất trước (LAD).
+B. Động mạch mũ (LCx).
+C. Động mạch vành phải (RCA).
+D. Nhánh chéo (Diagonal).
+Đáp án: C
+Giải thích: "Trước khi tách ra nhánh gian thất sau, động mạch vành phải thường tách một nhánh vào nút nhĩ - thất".
+
+Câu 93. Bốn ngày sau một cơn nhồi máu cơ tim thành dưới, một bệnh nhân đột ngột khó thở dữ dội, tụt huyết áp và xuất hiện tiếng thổi tâm thu mới, to, thô ráp ở mỏm tim. Biến chứng cơ học nào có khả năng đã xảy ra nhất?
+A. Vỡ thành tự do tâm thất.
+B. Đứt cơ nhú gây hở van hai lá cấp.
+C. Hình thành phình mạch thất.
+D. Tràn dịch màng ngoài tim.
+Đáp án: B
+Giải thích: Nhồi máu cơ tim thành dưới thường do tắc RCA hoặc LCx, các động mạch này cấp máu cho cơ nhú sau của van hai lá. Đứt cơ nhú là một biến chứng muộn, gây hở van hai lá cấp tính.
+
+Câu 94. Dựa trên vị trí nhồi máu cơ tim thành dưới và biến chứng hở van hai lá cấp, cấu trúc giải phẫu nào có khả năng bị đứt nhất do có nguồn cấp máu duy nhất và dễ bị tổn thương?
+A. Cơ nhú trước của tâm thất trái.
+B. Cơ nhú sau của tâm thất trái.
+C. Cơ nhú vách của tâm thất phải.
+D. Các thừng gân của lá van trước.
+Đáp án: B
+Giải thích: Cơ nhú trước của thất trái thường có hai nguồn cấp máu (từ LAD và LCx), nên ít bị hoại tử hoàn toàn hơn. Ngược lại, cơ nhú sau thường chỉ có một nguồn cấp máu.
+
+Câu 95. Một phẫu thuật viên tim cần kẹp tạm thời động mạch chủ lên và thân động mạch phổi. Ngón tay của phẫu thuật viên có thể được luồn qua cấu trúc nào để tách riêng các động mạch lớn này khỏi các tĩnh mạch lớn (tĩnh mạch chủ trên) ở phía sau?
+A. Xoang chếch ngoại tâm mạc.
+B. Xoang ngang ngoại tâm mạc.
+C. Lỗ xoang vành.
+D. Khoang ngoại tâm mạc.
+Đáp án: B
+Giải thích: Xoang ngang ngoại tâm mạc là một đường hầm nằm giữa bao động mạch (động mạch chủ và động mạch phổi) ở phía trước và bao tĩnh mạch (tĩnh mạch chủ trên) ở phía sau.
+
+Câu 96. Một bệnh nhân có khối u ở trung thất sau chèn ép vào các cấu trúc nằm ngay sau tâm nhĩ trái. Bệnh nhân có khả năng biểu hiện triệu chứng nào sau đây nhất?
+A. Khó thở.
+B. Ho ra máu.
+C. Nuốt khó.
+D. Đau ngực.
+Đáp án: C
+Giải thích: Tâm nhĩ trái tạo nên phần lớn đáy tim và liên quan trực tiếp phía sau với thực quản. "tâm nhĩ trái to có thể đè vào thực quản gây khó nuốt".
+
+Câu 97. Khi đối chiếu tim lên thành ngực trước, góc dưới trái của diện tim, tương ứng với đỉnh tim, nằm ở đâu?
+A. Sụn sườn III phải.
+B. Sụn sườn II trái.
+C. Đầu trong sụn sườn VI phải.
+D. Khoang liên sườn V trên đường giữa đòn trái.
+Đáp án: D
+Giải thích: 4 góc của diện tim chiếu lên thành ngực, trong đó "góc dưới trái ở khoang liên sườn V trên đường giữa đòn trái (ứng với đỉnh tim)".
+
+Câu 98. Một bệnh nhân nhi được chẩn đoán thông liên thất phần màng. Trong thì tâm thu, dòng máu bất thường sẽ chảy từ đâu đến đâu?
+A. Từ tâm thất phải sang tâm thất trái.
+B. Từ tâm thất trái sang tâm thất phải.
+C. Từ tâm nhĩ trái sang tâm nhĩ phải.
+D. Từ động mạch chủ sang động mạch phổi.
+Đáp án: B
+Giải thích: Trong thì tâm thu, áp lực trong tâm thất trái (khoảng 120 mmHg) cao hơn rất nhiều so với áp lực trong tâm thất phải (khoảng 25 mmHg).
+
+Câu 99. Trong quá trình phẫu thuật tim, khi mở vào tâm nhĩ phải, phẫu thuật viên quan sát thấy một gờ cơ nổi rõ, chạy dọc từ gần lỗ tĩnh mạch chủ trên xuống dưới, phân chia phần thành nhẵn và phần thành gồ ghề. Gờ cơ này là gì?
+A. Mào trên thất.
+B. Viền hố bầu dục.
+C. Cơ lược.
+D. Mào tận cùng.
+Đáp án: D
+Giải thích: Đây là mô tả chính xác của mào tận cùng, là mốc giải phẫu quan trọng trong tâm nhĩ phải, tương ứng với rãnh tận cùng ở mặt ngoài và chia tâm nhĩ phải thành hai phần có nguồn gốc phôi thai khác nhau.
+
+Câu 100. Tiếng T2, tương ứng với thời điểm đóng của các van bán nguyệt, được tạo ra bởi sự đóng của van động mạch chủ và van động mạch phổi. Tiếng đóng của thành phần van động mạch chủ (A2) được nghe rõ nhất ở đâu trên thành ngực?
+A. Khoang gian sườn V trái, đường giữa đòn.
+B. Khoang gian sườn V trái, cạnh bờ ức.
+C. Khoang gian sườn II trái, cạnh bờ ức.
+D. Khoang gian sườn II phải, cạnh bờ ức.
+Đáp án: D
+Giải thích: Đây là ổ nghe kinh điển của van động mạch chủ. Âm thanh do van động mạch chủ đóng lại được truyền theo dòng máu trong động mạch chủ lên, vốn hướng lên trên và sang phải. Do đó, nó được nghe rõ nhất ở khoang gian sườn II phải cạnh bờ ức.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let questionCounter = 1;
+            let skipMode = false; // Sử dụng cờ này để ẩn hoàn toàn các dòng Giải Thích
+
+            lines.forEach(line => {
+                if (line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng Tóm Tắt)/i)) return;
+
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestion = line.match(/^(?:Câu\s*)?(\d+)[\.\:]\s*(.*)/i);
+
+                if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; // Kích hoạt bỏ qua toàn bộ text bên dưới cho đến câu hỏi mới
+                    }
+                } else if (isOptionA) {
+                    if (currentQ) currentQ.options['A'] = isOptionA[1].trim();
+                } else if (isOptionB) {
+                    if (currentQ) currentQ.options['B'] = isOptionB[1].trim();
+                } else if (isOptionC) {
+                    if (currentQ) currentQ.options['C'] = isOptionC[1].trim();
+                } else if (isOptionD) {
+                    if (currentQ) currentQ.options['D'] = isOptionD[1].trim();
+                } else if (isQuestion) {
+                    skipMode = false;
+                    currentQ = { id: isQuestion[1], question: isQuestion[2], options: {}, answer: '' };
+                    questionCounter = parseInt(isQuestion[1]) + 1;
+                } else {
+                    if (skipMode) return;
+                    if (!currentQ && !skipMode) {
+                        currentQ = { id: questionCounter, question: line, options: {}, answer: '' };
+                        questionCounter++;
+                    } else if (currentQ) {
+                        currentQ.question += ' ' + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(90 * 60); // 90 phút
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            // Hiệu ứng tự động cuộn lên đầu khi nộp bài
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60); 
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                
+                // Cuộn lên đầu màn hình intro
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') setIsPaused(!isPaused);
+            };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => {
+                return questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+            };
+
+            // Đổi câu động viên theo yêu cầu Giải phẫu Tim
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                
+                if (percent >= 0.9) {
+                    return { 
+                        title: "Trái Tim Vàng!", 
+                        text: "Xuất sắc! Kiến thức về cấu trúc các buồng tim, hệ thống van và mạch vành của bạn cực kỳ vững chắc. Nhịp đập kiến thức của bạn thật hoàn hảo!", 
+                        icon: "fa-heart-pulse", 
+                        color: "text-yellow-600 bg-yellow-50 border-yellow-200" 
+                    };
+                } else if (percent >= 0.7) {
+                    return { 
+                        title: "Nhịp Đập Ổn Định!", 
+                        text: "Kiến thức của bạn rất tốt! Chỉ cần ôn lại một chút về hệ thống dẫn truyền hay các ngách phúc mạc quanh tim là bạn sẽ làm chủ hoàn toàn phần này.", 
+                        icon: "fa-stethoscope", 
+                        color: "text-blue-500 bg-blue-50 border-blue-200" 
+                    };
+                } else if (percent >= 0.5) {
+                    return { 
+                        title: "Hãy Tăng Tốc Nào!", 
+                        text: "Giải phẫu tim mạch có rất nhiều chi tiết phức tạp. Hãy xem lại kỹ cấu trúc các van tim và hệ mạch vành để nhớ lâu hơn nhé!", 
+                        icon: "fa-book-medical", 
+                        color: "text-orange-500 bg-orange-50 border-orange-200" 
+                    };
+                } else {
+                    return { 
+                        title: "Đừng Nản Chí!", 
+                        text: "Đừng vội buồn! Hãy mở Atlas ra, xem lại cấu trúc không gian 3D của tim và thử sức lại một lần nữa. Mọi bác sĩ giỏi đều bắt đầu từ sự kiên trì!", 
+                        icon: "fa-notes-medical", 
+                        color: "text-rose-500 bg-rose-50 border-rose-200" 
+                    };
+                }
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-blue-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner">
+                                    <i className="fa-solid fa-heart-pulse text-5xl text-white"></i>
+                                </div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Tim</h1>
+                                <p className="text-blue-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-indigo-100 p-3 rounded-xl text-indigo-600">
+                                            <i className="fa-solid fa-list-check text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p>
+                                            <p className="text-2xl font-black text-slate-800">{questions.length}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600">
+                                            <i className="fa-regular fa-clock text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p>
+                                            <p className="text-2xl font-black text-slate-800">90 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-blue-50 rounded-2xl p-6 mb-10 border border-blue-100 flex items-start gap-4 text-blue-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-blue-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-blue-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-blue-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-blue-600/40 flex items-center justify-center gap-3 uppercase tracking-wide"
+                                >
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`
+                        fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300
+                        ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none
+                    `}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg">
+                                <i className="fa-solid fa-book-open text-xl text-blue-600"></i> Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-xmark text-xl w-6 h-6 flex items-center justify-center"></i>
+                            </button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                const isAns = !!answers[i];
+                                if (isAns) {
+                                    style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                }
+                                if (currentIndex === i) style += " ring-2 ring-blue-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-orange-400 !bg-orange-50";
+
+                                return (
+                                    <button 
+                                        key={i}
+                                        onClick={() => { setCurrentIndex(i); if(window.innerWidth < 768) setShowMatrix(false); }}
+                                        className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}
+                                    >
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors">
+                                    <i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài
+                                </button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors">
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                                    <i className="fa-solid fa-heart-pulse text-2xl"></i>
+                                </div>
+                                <div className="hidden sm:block">
+                                    <h1 className="text-sm font-black text-slate-800 uppercase tracking-tight line-clamp-1">Giải Phẫu Tim</h1>
+                                    <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu được biên soạn bởi TeamDrCat</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i>
+                                            {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-blue-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                <button className="md:hidden bg-blue-50 text-blue-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}>
+                                    <i className="fa-solid fa-bars text-lg"></i> <span className="text-sm">Câu hỏi</span>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-8">
+                                            <i className="fa-solid fa-pause text-5xl"></i>
+                                        </div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <p className="text-slate-500 mb-10 text-lg">Hệ thống đã dừng thời gian để bạn nghỉ ngơi.</p>
+                                        <button onClick={togglePause} className="bg-blue-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50">
+                                                <i className="fa-solid fa-shield-halved text-4xl"></i>
+                                            </div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            
+                                            {/* Khung Lời Động Viên */}
+                                            {msg && (
+                                                <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}>
+                                                    <i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i>
+                                                    <h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3>
+                                                    <p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p>
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-col items-center gap-1 mb-8">
+                                                <div className="flex items-baseline gap-2">
+                                                    <span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span>
+                                                    <span className="text-2xl font-bold text-slate-300">/ {questions.length}</span>
+                                                </div>
+                                                <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p>
+                                            </div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                                                    <p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p>
+                                                    <p className="text-xl font-black text-emerald-700">{calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p>
+                                                    <p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                    <p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p>
+                                                    <p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="bg-orange-50 p-3 rounded-xl border border-orange-100">
+                                                    <p className="text-[10px] font-black text-orange-600 uppercase mb-1">Cờ</p>
+                                                    <p className="text-xl font-black text-orange-700">{flagged.size}</p>
+                                                </div>
+                                            </div>
+
+                                            {/* KHUNG THÔNG BÁO TRA CỨU PDF TEAMDRCAT */}
+                                            <div className="mt-8 p-5 bg-blue-50 rounded-xl border border-blue-100 flex flex-col md:flex-row items-center justify-center gap-4">
+                                                <i className="fa-solid fa-circle-info text-3xl text-blue-500 shrink-0"></i>
+                                                <p className="text-blue-900 font-medium text-sm md:text-base text-left">
+                                                    Bạn có thể tra cứu giải thích đáp án chi tiết ở bản <strong className="text-blue-700 uppercase tracking-wide">PDF</strong> do <strong className="text-slate-900 uppercase tracking-wide">TEAMDRCAT</strong> biên soạn.
+                                                </p>
+                                            </div>
+
+                                            {/* NÚT LÀM LẠI BÀI */}
+                                            <button 
+                                                onClick={restartQuiz}
+                                                className="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide"
+                                            >
+                                                <i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                            <div className="flex justify-between items-center mb-6">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                    <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${flagged.has(currentIndex) ? 'bg-orange-50 border-orange-400 text-orange-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600 hover:border-slate-300'}`}>
+                                                        <i className={"fa-solid fa-flag text-sm " + (flagged.has(currentIndex) ? 'text-orange-600' : '')}></i>
+                                                        <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+
+                                            <div className="grid gap-3">
+                                                {['A', 'B', 'C', 'D'].map(key => {
+                                                    const label = currentQ?.options[key];
+                                                    if (!label) return null;
+
+                                                    const isSelected = answers[currentIndex] === key;
+                                                    const isCorrect = currentQ.answer === key;
+
+                                                    let stateStyle = "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/50";
+                                                    if (hasAnsweredCurrent) {
+                                                        if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                        else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                        else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                    }
+
+                                                    return (
+                                                        <button 
+                                                            key={key}
+                                                            onClick={() => handleSelectAnswer(key)}
+                                                            disabled={hasAnsweredCurrent}
+                                                            className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}
+                                                        >
+                                                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${
+                                                                hasAnsweredCurrent ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') :
+                                                                'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600'
+                                                            }`}>
+                                                                {key}
+                                                            </span>
+                                                            <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                            
+                                                            {hasAnsweredCurrent && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            {hasAnsweredCurrent && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.max(0, p - 1))}
+                                                disabled={currentIndex === 0}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span>
+                                            </button>
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))}
+                                                disabled={currentIndex === questions.length - 1}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
